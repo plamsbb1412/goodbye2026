@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>goodbye2026</title>
+<title>ลาก่อน 2026 พลุส่งท้ายปี</title>
 <meta name="claude:search" content="เว็บจุดพลุกลางคืนเหนืออาคารพายัพเทคโนโลยี แตะท้องฟ้าเพื่อจุดพลุ Interactive fireworks (hanabi) scene with glowing star particles over a school building.">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,7 @@ button[aria-pressed=true]{background:#ffeeda;color:var(--sky)}
 </head>
 <body>
 <canvas id="c" aria-label="ท้องฟ้าจุดพลุ"></canvas>
-<header><h1>ลาก่อน 2026</h1></header>
+<header><h1>ลาก่อน 2026</h1><div id="cd" style="font-size:1.8rem;font-variant-numeric:tabular-nums;text-shadow:0 0 14px #ffc857"></div></header>
 <nav>
 <button id="auto" aria-pressed="true">จุดอัตโนมัติ</button>
 <button id="big">ชุดใหญ่</button>
@@ -188,7 +188,13 @@ addEventListener('resize',resize);
 const NEW_YEAR=new Date(2027,0,1,0,0,0).getTime();
 const NEW_TEXT='สวัสดีปีใหม่ 2027';
 const timer=setInterval(()=>{
-  if(Date.now()<NEW_YEAR)return;
+  const left=NEW_YEAR-Date.now(),cd=document.getElementById('cd');
+  if(left>0){
+    const s=Math.ceil(left/1000),two=n=>String(n).padStart(2,'0'),d=s/86400|0;
+    cd.textContent=(d?d+' วัน ':'')+two(s/3600%24|0)+':'+two(s/60%60|0)+':'+two(s%60);
+    return;
+  }
+  cd.textContent='';
   clearInterval(timer);
   document.querySelector('h1').textContent=NEW_TEXT;
   document.title=NEW_TEXT;
